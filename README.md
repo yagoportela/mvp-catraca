@@ -146,6 +146,8 @@ npm run test        # integração é pulada sem TEST_DATABASE_URL
 
 As três features da Wave 3 foram implementadas em branches/worktrees paralelas a partir da mesma `main` e integradas por PRs separados:
 
-- **F03 — partner-api:** https://github.com/yagoportela/catraca-mvp-novo/pull/1
-- **F04 — checkin-dashboard:** https://github.com/yagoportela/catraca-mvp-novo/pull/2
-- **F05 — event-cancellation:** https://github.com/yagoportela/catraca-mvp-novo/pull/3
+- **F03 — partner-api:** https://github.com/yagoportela/mvp-catraca/pull/1
+- **F04 — checkin-dashboard:** https://github.com/yagoportela/mvp-catraca/pull/2
+- **F05 — event-cancellation:** https://github.com/yagoportela/mvp-catraca/pull/3
+
+O commit `d47f890` avaliado pelos relatórios permanece preservado na branch `legacy/evaluated-d47f890`.

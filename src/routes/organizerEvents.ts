@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Pool, PoolClient } from 'pg';
+import { cancelEvent } from '../services/cancellation';
 import {
   parseEventInput,
   type EventFormValues,
@@ -90,6 +91,7 @@ function eventPageData(
 ): Record<string, unknown> {
   return {
     title: event.name,
+    canCancel: event.status === 'published',
     event,
     formValues: valuesFromEvent(event),
     errors: {},
@@ -460,5 +462,27 @@ export function registerOrganizerRoutes(
     }
 
     return sendErrorPage(reply, 409, 'Evento não está em rascunho');
+  });
+
+  app.post('/organizer/events/:id/cancel', async (request, reply) => {
+    const user = await requireOrganizer(request, reply);
+    if (!user) {
+      return reply;
+    }
+
+    const eventId = requestParam(request, 'id');
+    const decision = await cancelEvent(pool, eventId, user.id);
+
+    if (decision === 'not_found') {
+      return sendErrorPage(reply, 404, 'Evento não encontrado');
+    }
+    if (decision === 'not_published') {
+      return sendErrorPage(reply, 409, 'Evento não publicado');
+    }
+
+    return redirect(
+      reply,
+      `/organizer/events/${encodeURIComponent(eventId)}?cancelled=1`,
+    );
   });
 }

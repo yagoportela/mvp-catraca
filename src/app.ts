@@ -11,6 +11,7 @@ import { registerPublicRoutes } from './routes/public';
 import { registerAuthRoutes } from './routes/auth';
 import { registerOrganizerRoutes } from './routes/organizerEvents';
 import { registerStoreRoutes } from './routes/store';
+import { partnerApiRoutes } from './routes/partnerApi';
 import { SimulatedGateway } from './gateway/simulator';
 import { createPurchaseService } from './services/purchase';
 
@@ -37,6 +38,7 @@ export async function buildServer(
             redact: [
               'req.headers.cookie',
               'req.headers.authorization',
+              'req.headers["x-api-key"]',
               'res.headers["set-cookie"]',
               'password',
               '*.password',
@@ -87,8 +89,20 @@ export async function buildServer(
     logger: app.log,
   });
   registerStoreRoutes(app, { pool, purchaseService });
+  await app.register(partnerApiRoutes, {
+    prefix: '/api/partner',
+    pool,
+    purchaseService,
+  });
 
-  app.setNotFoundHandler(async (_request, reply) => {
+  app.setNotFoundHandler(async (request, reply) => {
+    if (
+      request.url === '/api/partner' ||
+      request.url.startsWith('/api/partner/') ||
+      request.url.startsWith('/api/partner?')
+    ) {
+      return reply.code(404).send({ error: 'not_found' });
+    }
     return sendErrorPage(reply, 404, 'Página não encontrada');
   });
 
@@ -105,6 +119,26 @@ export async function buildServer(
       typeof (error as { statusCode?: unknown }).statusCode === 'number'
         ? (error as { statusCode: number }).statusCode
         : 500;
+
+    if (
+      request.url === '/api/partner' ||
+      request.url.startsWith('/api/partner/') ||
+      request.url.startsWith('/api/partner?')
+    ) {
+      if (errorStatusCode === 400 || errorStatusCode === 415) {
+        return reply.code(422).send({ error: 'invalid_request' });
+      }
+      if (errorStatusCode === 413) {
+        return reply.code(413).send({ error: 'invalid_request' });
+      }
+      if (errorStatusCode >= 400 && errorStatusCode < 500) {
+        return reply.code(errorStatusCode).send({
+          error: errorStatusCode === 404 ? 'not_found' : 'invalid_request',
+        });
+      }
+      return reply.code(500).send({ error: 'internal_error' });
+    }
+
     const statusCode =
       errorStatusCode >= 400 && errorStatusCode < 500
         ? errorStatusCode

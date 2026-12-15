@@ -14,6 +14,14 @@ import { withTransaction } from '../db';
 import { opaqueId } from '../ids';
 import { requireOrganizer } from '../http/guards';
 import { redirect, sendErrorPage, sendPage } from '../http/pages';
+import {
+  EMPTY_PANEL,
+  getEventPanel,
+} from '../services/dashboard';
+import {
+  checkInMessage,
+  checkInTicket,
+} from '../services/checkin';
 
 export interface OrganizerRouteDependencies {
   pool: Pool;
@@ -55,6 +63,17 @@ function requestQuery(request: FastifyRequest): Record<string, unknown> {
   return {};
 }
 
+function requestBody(request: FastifyRequest): Record<string, unknown> {
+  if (
+    request.body &&
+    typeof request.body === 'object' &&
+    !Array.isArray(request.body)
+  ) {
+    return request.body as Record<string, unknown>;
+  }
+  return {};
+}
+
 function valuesFromEvent(event: EventRow): EventFormValues {
   return {
     name: event.name,
@@ -77,6 +96,9 @@ function eventPageData(
     notice: null,
     canEdit: event.status !== 'cancelled',
     canPublish: event.status === 'draft',
+    panel: EMPTY_PANEL,
+    checkInMessage: null,
+    checkInCode: '',
     statusLabel,
     formatMoney,
     formatStartsAtDisplay,
@@ -285,12 +307,47 @@ export function registerOrganizerRoutes(
         : query.updated === '1'
           ? 'Evento atualizado.'
           : null;
+    const panel = (await getEventPanel(pool, event.id)) ?? EMPTY_PANEL;
 
     return sendPage(
       reply,
       200,
       'event-manage',
-      eventPageData(event, { user, notice }),
+      eventPageData(event, { user, notice, panel }),
+    );
+  });
+
+  app.post('/organizer/events/:id/check-in', async (request, reply) => {
+    const user = await requireOrganizer(request, reply);
+    if (!user) {
+      return reply;
+    }
+
+    const eventId = requestParam(request, 'id');
+    const event = await findOwnedEvent(pool, eventId, user.id);
+    if (!event) {
+      return sendErrorPage(reply, 404, 'Evento não encontrado');
+    }
+
+    const body = requestBody(request);
+    const rawCode = typeof body.code === 'string' ? body.code : '';
+    const decision = await checkInTicket(pool, event.id, rawCode);
+
+    const updatedEvent =
+      (await findOwnedEvent(pool, eventId, user.id)) ?? event;
+    const panel =
+      (await getEventPanel(pool, updatedEvent.id)) ?? EMPTY_PANEL;
+
+    return sendPage(
+      reply,
+      200,
+      'event-manage',
+      eventPageData(updatedEvent, {
+        user,
+        panel,
+        checkInMessage: checkInMessage(decision),
+        checkInCode: rawCode.trim().toUpperCase(),
+      }),
     );
   });
 
@@ -315,6 +372,7 @@ export function registerOrganizerRoutes(
 
     const parsed = parseEventInput(request.body);
     if (!parsed.ok) {
+      const panel = (await getEventPanel(pool, event.id)) ?? EMPTY_PANEL;
       return sendPage(
         reply,
         422,
@@ -323,6 +381,7 @@ export function registerOrganizerRoutes(
           user,
           formValues: parsed.values,
           errors: parsed.errors,
+          panel,
         }),
       );
     }
@@ -345,6 +404,7 @@ export function registerOrganizerRoutes(
       );
     }
     if (outcome.kind === 'capacity_floor') {
+      const panel = (await getEventPanel(pool, event.id)) ?? EMPTY_PANEL;
       return sendPage(
         reply,
         422,
@@ -356,6 +416,7 @@ export function registerOrganizerRoutes(
             capacity:
               'Lotação não pode ser menor que as vagas ocupadas',
           },
+          panel,
         }),
       );
     }

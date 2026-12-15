@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "project": "Catraca",
+  "updatedAt": "2026-12-15",
+  "currentWave": 3,
+  "source": {
+    "brief": "docs/brief.md",
+    "prd": "docs/prd.md",
+    "agents": "AGENTS.md"
+  },
+  "waves": [
+    {
+      "id": 1,
+      "mode": "sequential",
+      "features": [
+        "F01"
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "sequential",
+      "features": [
+        "F02"
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "parallel",
+      "features": [
+        "F03",
+        "F04",
+        "F05"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "name": "F01-foundation-events",
+      "wave": 1,
+      "status": "done",
+      "latestReport": "reports/eval-001.md",
+      "directory": "docs/features/F01-foundation-events",
+      "spec": "docs/features/F01-foundation-events/spec.md",
+      "plan": "docs/features/F01-foundation-events/plan.md",
+      "contract": "docs/features/F01-foundation-events/contract.md"
+    },
+    {
+      "id": "F02",
+      "name": "F02-purchase-gateway",
+      "wave": 2,
+      "status": "done",
+      "latestReport": "reports/eval-002.md",
+      "directory": "docs/features/F02-purchase-gateway",
+      "spec": "docs/features/F02-purchase-gateway/spec.md",
+      "plan": "docs/features/F02-purchase-gateway/plan.md",
+      "contract": "docs/features/F02-purchase-gateway/contract.md"
+    },
+    {
+      "id": "F03",
+      "name": "F03-partner-api",
+      "wave": 3,
+      "status": "done",
+      "latestReport": "reports/eval-003.md",
+      "directory": "docs/features/F03-partner-api",
+      "spec": "docs/features/F03-partner-api/spec.md",
+      "plan": "docs/features/F03-partner-api/plan.md",
+      "contract": "docs/features/F03-partner-api/contract.md"
+    },
+    {
+      "id": "F04",
+      "name": "F04-checkin-dashboard",
+      "wave": 3,
+      "status": "done",
+      "latestReport": "reports/eval-004.md",
+      "directory": "docs/features/F04-checkin-dashboard",
+      "spec": "docs/features/F04-checkin-dashboard/spec.md",
+      "plan": "docs/features/F04-checkin-dashboard/plan.md",
+      "contract": "docs/features/F04-checkin-dashboard/contract.md"
+    },
+    {
+      "id": "F05",
+      "name": "F05-event-cancellation",
+      "wave": 3,
+      "status": "done",
+      "latestReport": "reports/eval-005.md",
+      "directory": "docs/features/F05-event-cancellation",
+      "spec": "docs/features/F05-event-cancellation/spec.md",
+      "plan": "docs/features/F05-event-cancellation/plan.md",
+      "contract": "docs/features/F05-event-cancellation/contract.md"
+    }
+  ]
+}

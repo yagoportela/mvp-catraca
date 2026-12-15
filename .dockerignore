@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+node_modules
+dist
+coverage
+*.log
+docs
+README.md
+AGENTS.md
+project-state.json

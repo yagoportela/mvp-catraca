@@ -1,0 +1,29 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card" style="max-width: 480px; margin: 0 auto;">
+  <h1>Criar conta</h1>
+  <p class="muted">Conta de participante. Organizadores são criados pela seed.</p>
+
+  <form method="post" action="/auth/register">
+    <div class="field">
+      <label for="name">Nome</label>
+      <input id="name" name="name" type="text" autocomplete="name" value="<%= values.name %>" required />
+      <% if (errors.name) { %><div class="error"><%= errors.name %></div><% } %>
+    </div>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" value="<%= values.email %>" required />
+      <% if (errors.email) { %><div class="error"><%= errors.email %></div><% } %>
+    </div>
+    <div class="field">
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+      <% if (errors.password) { %><div class="error"><%= errors.password %></div><% } %>
+    </div>
+    <button type="submit">Criar conta</button>
+  </form>
+
+  <p class="muted">Já tem conta? <a href="/auth/login">Entrar</a>.</p>
+</section>
+
+<%- include('partials/footer') %>

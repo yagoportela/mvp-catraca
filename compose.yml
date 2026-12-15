@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-catraca}
+      POSTGRES_USER: ${POSTGRES_USER:-catraca}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-catraca}
+    volumes:
+      - catraca_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-catraca} -d ${POSTGRES_DB:-catraca}",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-catraca}:${POSTGRES_PASSWORD:-catraca}@db:5432/${POSTGRES_DB:-catraca}
+      PORT: "3000"
+      NODE_ENV: ${NODE_ENV:-development}
+      APP_TIMEZONE: ${APP_TIMEZONE:-UTC}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-partner-key}
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:3000/health/ready >/dev/null 2>&1 || exit 1",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+volumes:
+  catraca_pgdata:
+    name: catraca_pgdata

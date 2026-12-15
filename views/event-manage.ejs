@@ -1,0 +1,80 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card">
+  <div class="actions" style="justify-content: space-between;">
+    <h1 style="margin: 0;"><%= event.name %></h1>
+    <span>Status: <strong><%= statusLabel(event.status) %></strong></span>
+  </div>
+
+  <% if (notice) { %>
+    <div class="notice"><%= notice %></div>
+  <% } %>
+
+  <dl class="grid">
+    <div>
+      <dt>Local</dt>
+      <dd><%= event.venue %></dd>
+    </div>
+    <div>
+      <dt>Início</dt>
+      <dd><%= formatStartsAtDisplay(event.starts_at) %></dd>
+    </div>
+    <div>
+      <dt>Lotação</dt>
+      <dd><%= event.capacity %></dd>
+    </div>
+    <div>
+      <dt>Preço vigente</dt>
+      <dd><%= formatMoney(event.price_cents) %></dd>
+    </div>
+  </dl>
+
+  <% if (Object.keys(errors).length > 0) { %>
+    <div class="alert" style="margin-top: 1rem;">Verifique os campos destacados.</div>
+  <% } %>
+
+  <% if (canEdit) { %>
+    <h2 style="margin-top: 1.5rem;">Editar evento</h2>
+    <form method="post" action="/organizer/events/<%= event.id %>">
+      <div class="field">
+        <label for="name">Nome</label>
+        <input id="name" name="name" type="text" maxlength="200" value="<%= formValues.name %>" required />
+        <% if (errors.name) { %><div class="error"><%= errors.name %></div><% } %>
+      </div>
+      <div class="field">
+        <label for="venue">Local</label>
+        <input id="venue" name="venue" type="text" maxlength="200" value="<%= formValues.venue %>" required />
+        <% if (errors.venue) { %><div class="error"><%= errors.venue %></div><% } %>
+      </div>
+      <div class="field">
+        <label for="startsAt">Início (UTC)</label>
+        <input id="startsAt" name="startsAt" type="text" placeholder="2030-01-15T21:00" value="<%= formValues.startsAt %>" required />
+        <% if (errors.startsAt) { %><div class="error"><%= errors.startsAt %></div><% } %>
+      </div>
+      <div class="field">
+        <label for="capacity">Lotação</label>
+        <input id="capacity" name="capacity" type="number" min="1" step="1" value="<%= formValues.capacity %>" required />
+        <% if (errors.capacity) { %><div class="error"><%= errors.capacity %></div><% } %>
+      </div>
+      <div class="field">
+        <label for="price">Preço (R$)</label>
+        <input id="price" name="price" type="text" inputmode="decimal" value="<%= formValues.price %>" required />
+        <% if (errors.price) { %><div class="error"><%= errors.price %></div><% } %>
+      </div>
+      <div class="actions">
+        <button type="submit">Salvar alterações</button>
+        <% if (canPublish) { %>
+          <button type="submit" formaction="/organizer/events/<%= event.id %>/publish" formmethod="post">Publicar</button>
+        <% } %>
+      </div>
+    </form>
+  <% } else { %>
+    <p class="muted" style="margin-top: 1rem;">Este evento foi cancelado e não pode ser editado nem republicado.</p>
+  <% } %>
+
+  <section id="event-operations" aria-label="Operações do evento">
+    <!-- Check-in, painel e cancelamento são adicionados pelas features F04/F05. -->
+  </section>
+</section>
+
+<%- include('partials/footer') %>

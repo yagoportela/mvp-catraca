@@ -1,0 +1,41 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card">
+  <div class="actions" style="justify-content: space-between;">
+    <h1 style="margin: 0;">Meus eventos</h1>
+    <a class="button" href="/organizer/events/new">Novo evento</a>
+  </div>
+
+  <% if (events.length === 0) { %>
+    <p class="muted">Nenhum evento criado ainda.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Início</th>
+          <th>Local</th>
+          <th>Lotação</th>
+          <th>Preço</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const event of events) { %>
+          <tr>
+            <td><%= event.name %></td>
+            <td><%= formatStartsAtDisplay(event.starts_at) %></td>
+            <td><%= event.venue %></td>
+            <td><%= event.capacity %></td>
+            <td><%= formatMoney(event.price_cents) %></td>
+            <td><%= statusLabel(event.status) %></td>
+            <td><a href="/organizer/events/<%= event.id %>">Gerenciar</a></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

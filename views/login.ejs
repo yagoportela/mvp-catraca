@@ -1,0 +1,28 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card" style="max-width: 440px; margin: 0 auto;">
+  <h1>Entrar</h1>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <form method="post" action="/auth/login">
+    <% if (next) { %>
+      <input type="hidden" name="next" value="<%= next %>" />
+    <% } %>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" value="<%= values.email %>" required />
+    </div>
+    <div class="field">
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+    </div>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p class="muted">Ainda não tem conta? <a href="/auth/register">Criar conta de participante</a>.</p>
+</section>
+
+<%- include('partials/footer') %>

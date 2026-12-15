@@ -1,0 +1,37 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card" style="max-width: 640px; margin: 0 auto;">
+  <h1>Novo evento</h1>
+  <p class="muted">O evento nasce como rascunho e só aparece na vitrine depois de publicado.</p>
+
+  <form method="post" action="/organizer/events">
+    <div class="field">
+      <label for="name">Nome</label>
+      <input id="name" name="name" type="text" maxlength="200" value="<%= values.name %>" required />
+      <% if (errors.name) { %><div class="error"><%= errors.name %></div><% } %>
+    </div>
+    <div class="field">
+      <label for="venue">Local</label>
+      <input id="venue" name="venue" type="text" maxlength="200" value="<%= values.venue %>" required />
+      <% if (errors.venue) { %><div class="error"><%= errors.venue %></div><% } %>
+    </div>
+    <div class="field">
+      <label for="startsAt">Início (UTC)</label>
+      <input id="startsAt" name="startsAt" type="text" placeholder="2030-01-15T21:00" value="<%= values.startsAt %>" required />
+      <% if (errors.startsAt) { %><div class="error"><%= errors.startsAt %></div><% } %>
+    </div>
+    <div class="field">
+      <label for="capacity">Lotação</label>
+      <input id="capacity" name="capacity" type="number" min="1" step="1" value="<%= values.capacity %>" required />
+      <% if (errors.capacity) { %><div class="error"><%= errors.capacity %></div><% } %>
+    </div>
+    <div class="field">
+      <label for="price">Preço (R$)</label>
+      <input id="price" name="price" type="text" inputmode="decimal" placeholder="100.00" value="<%= values.price %>" required />
+      <% if (errors.price) { %><div class="error"><%= errors.price %></div><% } %>
+    </div>
+    <button type="submit">Criar rascunho</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

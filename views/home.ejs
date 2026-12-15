@@ -1,0 +1,22 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card">
+  <h1>Catraca</h1>
+  <p>Ingressos para shows em bar, workshops e meetups.</p>
+  <% if (user) { %>
+    <p>Olá, <strong><%= user.name %></strong>.</p>
+    <% if (user.role === 'organizer') { %>
+      <p><a class="button" href="/organizer/events">Ir para meus eventos</a></p>
+    <% } else { %>
+      <p class="muted">A vitrine e “Meus ingressos” chegam na próxima wave.</p>
+    <% } %>
+  <% } else { %>
+    <div class="actions">
+      <a class="button" href="/auth/register">Criar conta de participante</a>
+      <a class="button secondary" href="/auth/login">Entrar</a>
+      <a class="button secondary" href="/organizer/events">Área do organizador</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

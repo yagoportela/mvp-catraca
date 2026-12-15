@@ -73,7 +73,55 @@
   <% } %>
 
   <section id="event-operations" aria-label="Operações do evento">
-    <!-- Check-in, painel e cancelamento são adicionados pelas features F04/F05. -->
+    <section class="card" style="margin-top: 1rem;">
+      <h2>Check-in</h2>
+      <% if (event.status === 'cancelled') { %>
+        <p><strong>Evento cancelado</strong></p>
+      <% } else { %>
+        <form method="post" action="/organizer/events/<%= event.id %>/check-in">
+          <div class="field">
+            <label for="code">Código do ingresso</label>
+            <input id="code" name="code" type="text" autocomplete="off" value="<%= checkInCode %>" />
+          </div>
+          <button type="submit">Fazer check-in</button>
+        </form>
+      <% } %>
+      <% if (checkInMessage) { %>
+        <p data-checkin-message="<%= checkInMessage %>" style="margin-top: 1rem;">
+          <strong><%= checkInMessage %></strong>
+        </p>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <h2>Painel</h2>
+      <dl class="grid">
+        <div data-panel-confirmed="<%= panel.confirmed %>">
+          <dt>Confirmados</dt>
+          <dd><%= panel.confirmed %></dd>
+        </div>
+        <div data-panel-pending="<%= panel.pending %>">
+          <dt>Pendentes</dt>
+          <dd><%= panel.pending %></dd>
+        </div>
+        <div data-panel-checkins="<%= panel.checkins %>">
+          <dt>Check-ins</dt>
+          <dd><%= panel.checkins %></dd>
+        </div>
+        <div data-panel-available="<%= panel.available %>">
+          <dt>Vagas disponíveis</dt>
+          <dd><%= panel.available %></dd>
+        </div>
+        <div data-panel-revenue-cents="<%= panel.revenueCents %>">
+          <dt>Receita</dt>
+          <dd><%= formatMoney(panel.revenueCents) %></dd>
+        </div>
+        <div data-panel-refunded="<%= panel.refunded %>">
+          <dt>Estornados</dt>
+          <dd><%= panel.refunded %></dd>
+        </div>
+      </dl>
+    </section>
   </section>
 </section>
 

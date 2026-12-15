@@ -22,7 +22,29 @@ export function sessionCookieOptions(config: AppConfig): SessionCookieOptions {
 }
 
 export function loginUrlFor(request: FastifyRequest): string {
-  return `/auth/login?next=${encodeURIComponent(request.url)}`;
+  return loginUrlForPath(request.url);
+}
+
+export function loginUrlForPath(path: string): string {
+  return `/auth/login?next=${encodeURIComponent(path)}`;
+}
+
+export async function requireParticipant(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  nextPath: string = request.url,
+): Promise<SessionUser | null> {
+  if (!request.user) {
+    reply.code(303).header('location', loginUrlForPath(nextPath)).send();
+    return null;
+  }
+
+  if (request.user.role !== 'participant') {
+    await sendErrorPage(reply, 403, 'Acesso restrito ao participante');
+    return null;
+  }
+
+  return request.user;
 }
 
 export async function requireOrganizer(

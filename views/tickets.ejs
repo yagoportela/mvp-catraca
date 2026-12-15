@@ -1,0 +1,39 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card">
+  <h1>Meus ingressos</h1>
+
+  <% if (purchased) { %>
+    <div class="notice">Compra registrada. O status será atualizado quando o gateway responder; recarregue a página para conferir.</div>
+  <% } %>
+
+  <% if (tickets.length === 0) { %>
+    <p class="muted">Você ainda não comprou ingressos.</p>
+    <p><a class="button" href="/">Ver eventos</a></p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Evento</th>
+          <th>Início</th>
+          <th>Status</th>
+          <th>Código</th>
+          <th>Valor pago</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const ticket of tickets) { %>
+          <tr data-ticket-code="<%= ticket.code %>" data-ticket-status="<%= ticket.status %>">
+            <td><a href="/events/<%= ticket.event_id %>"><%= ticket.event_name %></a></td>
+            <td><%= formatStartsAtDisplay(ticket.starts_at) %></td>
+            <td><%= ticketStatusLabel(ticket.status) %></td>
+            <td><code><%= ticket.code %></code></td>
+            <td><%= formatMoney(ticket.price_paid_cents) %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

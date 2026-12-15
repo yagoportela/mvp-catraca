@@ -1,0 +1,47 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="card" data-event-id="<%= event.id %>" data-available-seats="<%= event.availableSeats %>">
+  <h1><%= event.name %></h1>
+  <dl class="grid">
+    <div>
+      <dt>Local</dt>
+      <dd><%= event.venue %></dd>
+    </div>
+    <div>
+      <dt>Início</dt>
+      <dd><%= formatStartsAtDisplay(event.starts_at) %></dd>
+    </div>
+    <div>
+      <dt>Preço</dt>
+      <dd><%= formatMoney(event.price_cents) %></dd>
+    </div>
+    <div>
+      <dt>Vagas disponíveis</dt>
+      <dd><%= event.availableSeats %></dd>
+    </div>
+  </dl>
+
+  <% if (error) { %>
+    <div class="alert" style="margin-top: 1rem;"><%= error %></div>
+  <% } %>
+
+  <% if (showSoldOut) { %>
+    <p><strong>Ingressos esgotados</strong></p>
+    <p><a class="button secondary" href="/">Voltar para a vitrine</a></p>
+  <% } else if (canBuy) { %>
+    <h2 style="margin-top: 1.5rem;">Comprar um ingresso</h2>
+    <form method="post" action="/events/<%= event.id %>/purchase">
+      <div class="field">
+        <label for="cardNumber">Número do cartão</label>
+        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="16" pattern="[0-9]{16}" placeholder="4000000000000001" required />
+      </div>
+      <button type="submit">Comprar ingresso</button>
+    </form>
+  <% } else if (isOrganizer) { %>
+    <p><a class="button secondary" href="/organizer/events">Ir para a área do organizador</a></p>
+  <% } else { %>
+    <p><a class="button" href="<%= loginUrl %>">Entrar para comprar</a></p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

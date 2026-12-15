@@ -10,6 +10,9 @@ import { sendErrorPage } from './http/pages';
 import { registerPublicRoutes } from './routes/public';
 import { registerAuthRoutes } from './routes/auth';
 import { registerOrganizerRoutes } from './routes/organizerEvents';
+import { registerStoreRoutes } from './routes/store';
+import { SimulatedGateway } from './gateway/simulator';
+import { createPurchaseService } from './services/purchase';
 
 export interface BuildServerOptions {
   pool: Pool;
@@ -72,6 +75,18 @@ export async function buildServer(
   registerPublicRoutes(app, { pool, expectedMigrations });
   registerAuthRoutes(app, { pool, config });
   registerOrganizerRoutes(app, { pool });
+
+  const gateway = new SimulatedGateway(pool, app.log);
+  app.addHook('onClose', async () => {
+    gateway.close();
+  });
+  const purchaseService = createPurchaseService({
+    pool,
+    gateway,
+    gatewayDelayScale: config.gatewayDelayScale,
+    logger: app.log,
+  });
+  registerStoreRoutes(app, { pool, purchaseService });
 
   app.setNotFoundHandler(async (_request, reply) => {
     return sendErrorPage(reply, 404, 'Página não encontrada');

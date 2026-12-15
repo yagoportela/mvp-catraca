@@ -64,6 +64,8 @@ echo "Rodando typecheck e testes automatizados..."
   -e DATABASE_URL="postgres://catraca:catraca@db:5432/${TEST_DB}" \
   -e TEST_DATABASE_URL="postgres://catraca:catraca@db:5432/${TEST_DB}" \
   -e NODE_ENV=test \
+  -e GATEWAY_DELAY_SCALE=0.01 \
+  -e TEST_GATEWAY_DELAY_SCALE=0.01 \
   --entrypoint sh app -lc 'npm run typecheck && npm test'
 
 echo "Gates concluídos com sucesso."

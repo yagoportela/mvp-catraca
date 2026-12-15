@@ -1,6 +1,5 @@
 import type { FastifyInstance } from 'fastify';
 import type { Pool } from 'pg';
-import { sendPage } from '../http/pages';
 
 export interface PublicRouteDependencies {
   pool: Pool;
@@ -11,13 +10,6 @@ export function registerPublicRoutes(
   app: FastifyInstance,
   dependencies: PublicRouteDependencies,
 ): void {
-  app.get('/', async (request, reply) => {
-    return sendPage(reply, 200, 'home', {
-      title: 'Catraca',
-      user: request.user,
-    });
-  });
-
   app.get('/health', async () => {
     return { status: 'ok' };
   });

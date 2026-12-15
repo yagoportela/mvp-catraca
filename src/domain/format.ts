@@ -29,3 +29,15 @@ export function statusLabel(status: string): string {
   }
   return status;
 }
+
+const TICKET_STATUS_LABELS: Record<string, string> = {
+  pending: 'pendente',
+  confirmed: 'confirmado',
+  declined: 'recusado',
+  cancelled: 'cancelado',
+  refunded: 'estornado',
+};
+
+export function ticketStatusLabel(status: string): string {
+  return TICKET_STATUS_LABELS[status] ?? status;
+}

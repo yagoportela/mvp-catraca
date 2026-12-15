@@ -1,5 +1,18 @@
 <%- include('partials/header', { title, user }) %>
 
+<% if (canCancel) { %>
+  <section class="card" style="margin-top: 1rem;">
+    <h2>Cancelamento</h2>
+    <p class="muted">O cancelamento é irreversível. Ingressos confirmados serão estornados e pendentes serão cancelados.</p>
+    <form method="post" action="/organizer/events/<%= event.id %>/cancel" onsubmit="return confirm('Cancelar este evento? Esta ação é irreversível.');">
+      <button type="submit" class="secondary">Cancelar evento</button>
+    </form>
+  </section>
+<% } %>
+<% if (event.status === 'cancelled' && typeof panel === 'undefined') { %>
+  <p><strong>Evento cancelado</strong></p>
+<% } %>
+
 <section class="card">
   <div class="actions" style="justify-content: space-between;">
     <h1 style="margin: 0;"><%= event.name %></h1>

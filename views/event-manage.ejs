@@ -1,4 +1,4 @@
-<%- include('partials/header', { title, user }) %>
+<%- await include('partials/header', { title, user }) %>
 
 <% if (canCancel) { %>
   <section class="card" style="margin-top: 1rem;">
@@ -138,4 +138,4 @@
   </section>
 </section>
 
-<%- include('partials/footer') %>
+<%- await include('partials/footer') %>

@@ -1,4 +1,4 @@
-<%- include('partials/header', { title, user }) %>
+<%- await include('partials/header', { title, user }) %>
 
 <section class="card" data-event-id="<%= event.id %>" data-available-seats="<%= event.availableSeats %>">
   <h1><%= event.name %></h1>
@@ -44,4 +44,4 @@
   <% } %>
 </section>
 
-<%- include('partials/footer') %>
+<%- await include('partials/footer') %>

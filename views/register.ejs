@@ -1,4 +1,4 @@
-<%- include('partials/header', { title, user }) %>
+<%- await include('partials/header', { title, user }) %>
 
 <section class="card" style="max-width: 480px; margin: 0 auto;">
   <h1>Criar conta</h1>
@@ -26,4 +26,4 @@
   <p class="muted">Já tem conta? <a href="/auth/login">Entrar</a>.</p>
 </section>
 
-<%- include('partials/footer') %>
+<%- await include('partials/footer') %>

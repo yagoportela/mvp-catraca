@@ -376,13 +376,11 @@ describe.skipIf(!runIntegration)('F05 — integração', () => {
     expect(event.rows[0]).toEqual({ status: 'draft', cancelled_at: null });
   });
 
-    it('transiciona tickets em massa e integra API, vitrine e check-in', async () => {
-    if (
-      !app.hasRoute({ method: 'GET', url: '/api/partner/events' }) ||
-      !app.hasRoute({ method: 'POST', url: '/organizer/events/:id/check-in' })
-    ) {
-      return;
-    }
+  it('transiciona tickets em massa e integra API, vitrine e check-in', async () => {
+    expect(app.hasRoute({ method: 'GET', url: '/api/partner/events' })).toBe(true);
+    expect(
+      app.hasRoute({ method: 'POST', url: '/organizer/events/:id/check-in' }),
+    ).toBe(true);
     const organizer = await login('organizador.a@catraca.local');
     const participant = await login('participante@catraca.local');
     const pid = await participantId();
@@ -675,13 +673,11 @@ describe.skipIf(!runIntegration)('F05 — integração', () => {
     expect(eventAfter.rows[0]?.status).toBe('cancelled');
   });
 
-    it('cancela evento sem ingressos e zera o painel', async () => {
-    if (
-      !app.hasRoute({ method: 'GET', url: '/api/partner/events' }) ||
-      !app.hasRoute({ method: 'POST', url: '/organizer/events/:id/check-in' })
-    ) {
-      return;
-    }
+  it('cancela evento sem ingressos e zera o painel', async () => {
+    expect(app.hasRoute({ method: 'GET', url: '/api/partner/events' })).toBe(true);
+    expect(
+      app.hasRoute({ method: 'POST', url: '/organizer/events/:id/check-in' }),
+    ).toBe(true);
     const organizer = await login('organizador.a@catraca.local');
     const eventId = await createEvent(organizer, {
       name: 'F05 vazio',

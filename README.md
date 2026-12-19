@@ -82,7 +82,8 @@ Erros do contrato: `422 {"error":"invalid_request"}`, `404 {"error":"event_not_a
 | `docs/features/F03-partner-api/` | `spec.md`, `plan.md` e `contract.md` da F03. |
 | `docs/features/F04-checkin-dashboard/` | `spec.md`, `plan.md` e `contract.md` da F04. |
 | `docs/features/F05-event-cancellation/` | `spec.md`, `plan.md` e `contract.md` da F05. |
-| `reports/` | Relatórios independentes imutáveis `eval-NNN.md` (`eval-001.md` a `eval-005.md`) e `reports/README.md`. |
+| `reports/` | Relatórios independentes imutáveis `eval-NNN.md` (`eval-001.md` a `eval-010.md`) e `reports/README.md`. |
+| `CLAUDE.md` | Ponteiro de uma linha para `AGENTS.md` para ferramentas que leem esse nome. |
 | `project-state.json` | Memória do projeto: status `done` e caminho do relatório mais recente (`latestReport`) de cada feature. |
 | `scripts/up.sh`, `scripts/down.sh`, `scripts/gates.sh` | Harness oficial. |
 | `compose.yml` | PostgreSQL 16 (`db`) e app (`app`). Volume nomeado `catraca_pgdata`. |
@@ -97,11 +98,11 @@ Erros do contrato: `422 {"error":"invalid_request"}`, `404 {"error":"event_not_a
 
 | Feature | Spec | Plano | Contrato | Relatório independente |
 |---|---|---|---|---|
-| F01 — foundation-events | `docs/features/F01-foundation-events/spec.md` | `docs/features/F01-foundation-events/plan.md` | `docs/features/F01-foundation-events/contract.md` | `reports/eval-001.md` |
-| F02 — purchase-gateway | `docs/features/F02-purchase-gateway/spec.md` | `docs/features/F02-purchase-gateway/plan.md` | `docs/features/F02-purchase-gateway/contract.md` | `reports/eval-002.md` |
-| F03 — partner-api | `docs/features/F03-partner-api/spec.md` | `docs/features/F03-partner-api/plan.md` | `docs/features/F03-partner-api/contract.md` | `reports/eval-003.md` |
-| F04 — checkin-dashboard | `docs/features/F04-checkin-dashboard/spec.md` | `docs/features/F04-checkin-dashboard/plan.md` | `docs/features/F04-checkin-dashboard/contract.md` | `reports/eval-004.md` |
-| F05 — event-cancellation | `docs/features/F05-event-cancellation/spec.md` | `docs/features/F05-event-cancellation/plan.md` | `docs/features/F05-event-cancellation/contract.md` | `reports/eval-005.md` |
+| F01 — foundation-events | `docs/features/F01-foundation-events/spec.md` | `docs/features/F01-foundation-events/plan.md` | `docs/features/F01-foundation-events/contract.md` | `reports/eval-001.md`; reavaliação na `main`: `reports/eval-006.md` |
+| F02 — purchase-gateway | `docs/features/F02-purchase-gateway/spec.md` | `docs/features/F02-purchase-gateway/plan.md` | `docs/features/F02-purchase-gateway/contract.md` | `reports/eval-002.md`; reavaliação na `main`: `reports/eval-007.md` |
+| F03 — partner-api | `docs/features/F03-partner-api/spec.md` | `docs/features/F03-partner-api/plan.md` | `docs/features/F03-partner-api/contract.md` | `reports/eval-003.md`; reavaliação na `main`: `reports/eval-008.md` |
+| F04 — checkin-dashboard | `docs/features/F04-checkin-dashboard/spec.md` | `docs/features/F04-checkin-dashboard/plan.md` | `docs/features/F04-checkin-dashboard/contract.md` | `reports/eval-004.md`; reavaliação na `main`: `reports/eval-009.md` |
+| F05 — event-cancellation | `docs/features/F05-event-cancellation/spec.md` | `docs/features/F05-event-cancellation/plan.md` | `docs/features/F05-event-cancellation/contract.md` | `reports/eval-005.md`; reavaliação na `main`: `reports/eval-010.md` |
 
 ## Decisões técnicas e de arquitetura
 
